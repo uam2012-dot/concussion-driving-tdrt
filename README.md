@@ -1,0 +1,27 @@
+# Simulated driving performance in recently concussed young drivers — analysis code
+
+Analysis code for the manuscript *Simulated Driving Performance in Recently Concussed Young Drivers: A Longitudinal Study* (submitted to *Accident Analysis & Prevention*).
+
+## Contents
+
+| File | What it does |
+|---|---|
+| `TBI_study_2017_analysis.ipynb` | Main analysis (R kernel): negative binomial and Poisson models, mixed model, ANOVA/ANCOVA tables, robustness checks, multiple-testing adjustment, and Figures 6–8 |
+| `scripts/reviewer_analyses.R` | Sensitivity analyses: mixed-model contrasts, age-restricted samples, prior concussion, driving exposure, days since injury, ISO 17488 scoring, all 49 participants, testing within 14 days of injury, and multiplicity with the primary mixed-model *p*-value |
+| `scripts/make_figures.R` | Figures 6–8 (miss count and VCS reaction time by visit; baseline miss-count distribution) |
+| `scripts/make_fig2_trace.R` | Figure 2 (single-participant TDRT response-time trace) |
+
+Run the first two cells of the notebook first; the scripts use the objects `dat`, `num()` and `baseline.model` that they create.
+
+## Data
+
+The study data are **not included**. They contain participant-level information collected under University of Washington IRB #51776 and cannot be shared publicly. De-identified summaries are available from the corresponding author on reasonable request, subject to an appropriate data sharing agreement.
+
+The code expects two Stata files in the working directory (or `/content` on Google Colab):
+
+- `simulation_Wide_061617_BaselineSurvey_2017-05-01_1110_combined.dta` — one row per participant
+- `All_TDRT_Measures_061617_BaselineSurvey_2017-05-01_1110_combined.dta` — one row per TDRT stimulus (baseline)
+
+## Software
+
+R 4.6.2 with MASS 7.3, glmmTMB 1.1.15, readstata13 0.11, and heplots (Box's *M*).
