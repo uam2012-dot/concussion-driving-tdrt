@@ -199,10 +199,10 @@ mm_summary(subset(L48, !(ID %in% late_ids)), "", "Mixed model, <= 14 days")
 # R9. Holm / BH with the primary (mixed-model) p-value for change in misses
 # ==================================================================
 cat("\n######## R9. Multiplicity with the mixed-model p for change in misses ########\n")
-pv <- c(miss_b = .021, rt_full_b = .189, rt_vcs_b = .117, rt_novcs_b = .215, rt_diff_b = .241,
+pv <- c(miss_b = .048, rt_full_b = .189, rt_vcs_b = .117, rt_novcs_b = .215, rt_diff_b = .241,
         maxspd_rural_b = .100, meanspd_rural_b = .116, spdsd_rural_b = .512, meancity_b = .064,
         maxcity_b = .428, accel_b = .090, decel_b = .179, ttc_b = .696, sdlp_rural_b = .192, sdlp_city_b = .468,
-        miss_f = .689, rt_full_f = .201, rt_vcs_f = .363, rt_novcs_f = .146, maxspd_rural_f = .194,
+        miss_f = .700, rt_full_f = .201, rt_vcs_f = .363, rt_novcs_f = .146, maxspd_rural_f = .194,
         meanspd_rural_f = .155, spdsd_rural_f = .271, meancity_f = .377, maxcity_f = .369,
         accel_f = .098, decel_f = .604, ttc_f = .092, sdlp_rural_f = .465,
         miss_change_mixed = .085, rt_vcs_change = .038, rt_diff_change = .093)
