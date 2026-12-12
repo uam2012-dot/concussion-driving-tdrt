@@ -10,6 +10,7 @@ Analysis code for the manuscript *Simulated Driving Performance in Recently Conc
 | `scripts/reviewer_analyses.R` | Sensitivity analyses: mixed-model contrasts, age-restricted samples, prior concussion, driving exposure, days since injury, ISO 17488 scoring, all 49 participants, testing within 14 days of injury, and multiplicity with the primary mixed-model *p*-value |
 | `scripts/make_figures.R` | Figures 6–8 (miss count and VCS reaction time by visit; baseline miss-count distribution) |
 | `scripts/make_fig2_trace.R` | Figure 2 (single-participant TDRT response-time trace) |
+| `scripts/make_graphical_abstract.R` | Graphical abstract (design, mean misses by visit, key estimates); run with `Rscript scripts/make_graphical_abstract.R <path to simulation_Wide .dta>` |
 
 Run the first two cells of the notebook first; the scripts use the objects `dat`, `num()` and `baseline.model` that they create.
 
