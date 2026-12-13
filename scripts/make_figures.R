@@ -1,5 +1,5 @@
 # ------------------------------------------------------------------
-# Paper Figures 6-8 (fig6/fig7/fig8 .eps files), rebuilt from the data (not the thesis)
+# Paper Figures 6-8 (fig6/fig7/fig8 .eps files), rebuilt from the data
 #   fig6_miss_count_by_group.eps     - miss count, baseline vs follow-up
 #   fig7_rt_during_vcs.eps           - RT during VCS, baseline vs follow-up
 #   fig8_miss_count_distribution.eps - baseline miss-count distribution
