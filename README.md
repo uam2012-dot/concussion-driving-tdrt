@@ -6,7 +6,7 @@ Analysis code for the manuscript *Simulated Driving Performance in Recently Conc
 
 | File | What it does |
 |---|---|
-| `TBI_study_2017_analysis.ipynb` | Main analysis (R kernel): negative binomial and Poisson models, mixed model, ANOVA/ANCOVA tables, robustness checks, multiple-testing adjustment, and Figures 6–8 |
+| `TBI_study_2017_analysis.ipynb` | Main analysis (R kernel): negative binomial and Poisson models, mixed model, ANOVA/ANCOVA tables, robustness checks, event-based outcomes (acceleration, braking, time-to-collision), multiple-testing adjustment, and Figures 6–8 |
 | `scripts/reviewer_analyses.R` | Sensitivity analyses: mixed-model contrasts, age-restricted samples, prior concussion, driving exposure, days since injury, ISO 17488 scoring, all 49 participants, testing within 14 days of injury, and multiplicity with the primary mixed-model *p*-value |
 | `scripts/make_figures.R` | Figures 6–8 (miss count and VCS reaction time by visit; baseline miss-count distribution) |
 | `scripts/make_fig2_trace.R` | Figure 2 (single-participant TDRT response-time trace) |
