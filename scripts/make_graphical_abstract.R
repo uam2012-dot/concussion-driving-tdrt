@@ -2,7 +2,7 @@
 # Graphical abstract, rebuilt from the data (replaces the earlier version
 # that said "<= 2 weeks post-injury" and led with the change-score ANOVA).
 # Chart: mean TDRT misses (+/- 1 SE) for participants with both visits,
-# n = 48 analytic sample (ID 1004 excluded), same as Figure 6.
+# all participants (18 concussed, 29 controls), same as Figure 6.
 # Text numbers are the paper's primary estimates (notebook output).
 # ------------------------------------------------------------------
 library(readstata13)
@@ -11,7 +11,7 @@ dat <- read.dta13(args[1], convert.factors = FALSE)
 num <- function(x) as.numeric(as.character(x))
 fd <- data.frame(ID = num(dat$ID), case = num(dat$case),
                  m0 = num(dat$tdtmiss0), m1 = num(dat$tdtmiss1))
-fd <- subset(fd, ID != 1004 & !is.na(m0) & !is.na(m1))
+fd <- subset(fd, !is.na(m0) & !is.na(m1))
 s <- do.call(rbind, lapply(c(0, 1), function(k) {
   a <- fd$m0[fd$case == k]; b <- fd$m1[fd$case == k]
   data.frame(k = k, n = length(a), m0 = mean(a), m1 = mean(b),
@@ -73,19 +73,19 @@ draw <- function() {
   rect(66, 7.5, 99, 34, col = band, border = NA)
   text(67.5, 32, "Key estimates (rate ratios, 95% CI)", adj = c(0, 0.5), font = 2, cex = 0.95, col = ink)
   res <- c("Visit 1, concussed vs controls:",
-           "  1.81 (1.01–3.25) unadjusted",
-           "  1.53 (0.79–2.94) age-adjusted",
+           "  1.75 (0.98–3.11) unadjusted",
+           "  1.43 (0.76–2.69) age-adjusted",
            "",
            "Change between visits (mixed model):",
            "  −56% concussed, −29% controls",
-           "  ratio 0.62 (0.36–1.07), p = 0.085",
+           "  ratio 0.61 (0.36–1.05), p = 0.075",
            "",
            "Visit 2, concussed vs controls:",
-           "  1.17 (0.52–2.61)")
+           "  1.12 (0.51–2.46)")
   text(67.5, 29.3 - 2.0 * (seq_along(res) - 1), res, adj = c(0, 0.5), cex = 0.82, col = ink)
 
   # conclusion
-  text(50, 4.6, "CONCLUSION: Concussed drivers missed more stimuli at Visit 1, but the estimate was imprecise and",
+  text(50, 4.6, "CONCLUSION: Concussed drivers tended to miss more stimuli at Visit 1, but the estimate was imprecise and",
        cex = 0.85, col = ink)
   text(50, 2.2, "could not be separated from their younger age. Estimates are for planning a larger, age-matched study.",
        cex = 0.85, col = ink)

@@ -11,7 +11,6 @@ ink  <- "#191919"; ink2 <- "#666666"; grid <- "#e7e7e7"; axisc <- "#c2c2c2"
 fd <- data.frame(ID = num(dat$ID), case = num(dat$case),
                  miss0 = num(dat$tdtmiss0), miss1 = num(dat$tdtmiss1),
                  vcs0  = num(dat$tdtvcs0),  vcs1  = num(dat$tdtvcs1))
-fd <- subset(fd, ID != 1004)                     # SDLP-artefact exclusion, as in the paper
 
 # Group means and SEs for participants with data at both visits
 paired <- function(y0, y1, g) {
@@ -78,11 +77,11 @@ s_vcs  <- paired(fd$vcs0,  fd$vcs1,  fd$case)
 cat("Paired sample checks (compare with Table 5 and the Results text):\n")
 print(cbind(s_miss[, 1:2], round(s_miss[, 3:6], 2)))
 print(cbind(s_vcs[, 1:2],  round(s_vcs[, 3:6], 1)))
-x48 <- fd$miss0[!is.na(fd$miss0)]
-cat("Baseline miss counts: n =", length(x48), " mean =", round(mean(x48), 2),
-    " variance =", round(var(x48), 2), "\n")
+x49 <- fd$miss0[!is.na(fd$miss0)]
+cat("Baseline miss counts: n =", length(x49), " mean =", round(mean(x49), 2),
+    " variance =", round(var(x49), 2), "\n")
 
 save_fig("fig6_miss_count_by_group",     function() draw_traj(s_miss, "TDRT miss count (mean ± 1 SE)"))
 save_fig("fig7_rt_during_vcs",           function() draw_traj(s_vcs,  "TDRT RT during VCS (ms, mean ± 1 SE)"))
-save_fig("fig8_miss_count_distribution", function() draw_dist(x48))
+save_fig("fig8_miss_count_distribution", function() draw_dist(x49))
 cat("Saved:", list.files(pattern = "^fig[678]_.*\\.(eps|png)$"), sep = "\n  ")
