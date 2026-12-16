@@ -14,6 +14,17 @@ Analysis code for the manuscript *Simulated Driving Performance in Recently Conc
 
 Run the first two cells of the notebook first; the scripts use the objects `dat`, `num()` and `baseline.model` that they create.
 
+## Companion perspective (Frontiers)
+
+The `frontiers/` folder holds the analysis for the companion perspective article *Beyond Clinical Clearance: Behavioral Predictors of Driving Fitness and a Multi-Domain Framework for Return-to-Drive Assessment After Concussion in Young Drivers* (submitted to *Frontiers*). It uses the same baseline data and the same outcome definitions as the main analysis.
+
+| File | What it does |
+|---|---|
+| `frontiers/frontiers_analysis.ipynb` | Group comparisons (SCAT-3, TMT, behavioral scales), the 15 Spearman correlations in Supplementary Table S1 with Fisher-*z* 95% CIs and Bonferroni/Holm adjustment, and sensitivity analyses. Saved with its output. |
+| `frontiers/frontiers_analysis.R` | The same code as a standalone script: `Rscript frontiers/frontiers_analysis.R` with the `simulation_Wide` .dta file in the working directory |
+
+Definitions: TDRT miss = stimulus with no response; symptom severity summed from the 21 checklist items; TTC averaged over the two pull-out events; maximum acceleration averaged over the two four-way stops; city SDLP excludes the participant with the lane-recording artifact (n = 18 concussed); the reverse-worded aggression item ("I don't think there is ever a good reason for hitting anyone") is reverse-scored. The notebook needs only `readstata13`.
+
 ## Samples
 
 All 49 participants (19 concussed, 30 controls) are used for every baseline outcome except lane position (SDLP), where one participant with a lane-recording artifact is excluded (n = 48). At follow-up 47 participants returned: n = 47 for all outcomes except time-to-collision (n = 46, one participant without a valid value) and lane position (n = 46).
