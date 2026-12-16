@@ -121,8 +121,10 @@ sens <- list(
   list("YRBS x SDLP city incl. ID 1004 (previous draft)",     conc$yrbs,        conc$sdlp_all),
   list("CPTM 18 items x TDRT miss (previous draft)",          conc$cptm18,      conc$miss),
   list("CPTM 18 items x TDRT miss, full sample (prev. draft)", d$cptm18,        d$miss),
+  list("CPTM x TDRT miss, controls only",                    ctrl$cptm,        ctrl$miss),
+  list("Aggression x symptom severity (concussed)",          conc$aggr,        conc$symptom),
   list("Other TDRT/TTC outcomes: TMT-A x TDRT RT",            conc$tmta,        num(dat$tdtavgtime0)[d$case == 1]),
   list("TMT-B x TDRT RT",                                     conc$tmtb,        num(dat$tdtavgtime0)[d$case == 1]))
-cat("\n===== Sensitivity analyses (concussion group) =====\n")
+cat("\n===== Sensitivity and supporting analyses (concussion group unless labelled) =====\n")
 show(do.call(rbind, lapply(sens, function(s) { r <- sp(s[[2]], s[[3]])
   data.frame(analysis = s[[1]], n = r[["n"]], rho = r[["rho"]], lo = r[["lo"]], hi = r[["hi"]], p = r[["p"]]) })), 3)
