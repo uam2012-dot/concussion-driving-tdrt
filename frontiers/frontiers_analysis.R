@@ -11,6 +11,7 @@
 #  - TTC = mean of the two pull-out events (ttc1, ttc2)
 #  - Max acceleration = mean over the two four-way stops (accel1, accel2)
 #  - SDLP (city): ID 1004 excluded (lane-recording artefact)
+#  - CPTM: all 24 items cptm1-cptm24 (0-5 each, 0-120); the previous draft used 18 (cptm1, cptm3-19)
 #  - Aggression: bl19a ("never a good reason for hitting anyone") reverse-scored
 #  - Missing single items count as 0 (as in the companion notebook)
 # 95% CIs for Spearman's rho via Fisher's z.
@@ -33,7 +34,8 @@ d$memory  <- num(dat$sc2); d$concentration <- num(dat$sc3)
 d$balance <- num(dat$sc4); d$recall <- num(dat$sc5)
 d$tmta <- num(dat$tmta);   d$tmtb <- num(dat$tmtb)
 d$phq9 <- rs(paste0("phq9", letters[1:9]), 1)              # 0-27
-d$cptm <- rs(paste0("cptm", c(1, 3:19)), 1)                # 18 items, 0-90
+d$cptm <- rs(paste0("cptm", 1:24), 1)                      # 24 items, 0-120
+d$cptm18 <- rs(paste0("cptm", c(1, 3:19)), 1)              # sensitivity: previous 18-item score
 agg <- sapply(dat[, paste0("bl19", letters[1:7])], num)    # 1-3 each
 agg_rev <- agg; agg_rev[, "bl19a"] <- 4 - agg_rev[, "bl19a"]
 d$aggr        <- rowSums(agg_rev)                          # primary: bl19a reversed
@@ -117,6 +119,8 @@ sens <- list(
   list("Aggression (as stored) x TTC event 1 (previous draft)", conc$aggr_scored, conc$ttc_e1),
   list("Symptoms x accel stop 1 only (previous draft)",       conc$symptom,     conc$accel_e1),
   list("YRBS x SDLP city incl. ID 1004 (previous draft)",     conc$yrbs,        conc$sdlp_all),
+  list("CPTM 18 items x TDRT miss (previous draft)",          conc$cptm18,      conc$miss),
+  list("CPTM 18 items x TDRT miss, full sample (prev. draft)", d$cptm18,        d$miss),
   list("Other TDRT/TTC outcomes: TMT-A x TDRT RT",            conc$tmta,        num(dat$tdtavgtime0)[d$case == 1]),
   list("TMT-B x TDRT RT",                                     conc$tmtb,        num(dat$tdtavgtime0)[d$case == 1]))
 cat("\n===== Sensitivity analyses (concussion group) =====\n")

@@ -23,7 +23,7 @@ The `frontiers/` folder holds the analysis for the companion perspective article
 | `frontiers/frontiers_analysis.ipynb` | Group comparisons (SCAT-3, TMT, behavioral scales), the 15 Spearman correlations in Supplementary Table S1 with Fisher-*z* 95% CIs and Bonferroni/Holm adjustment, and sensitivity analyses. Saved with its output. |
 | `frontiers/frontiers_analysis.R` | The same code as a standalone script: `Rscript frontiers/frontiers_analysis.R` with the `simulation_Wide` .dta file in the working directory |
 
-Definitions: TDRT miss = stimulus with no response; symptom severity summed from the 21 checklist items; TTC averaged over the two pull-out events; maximum acceleration averaged over the two four-way stops; city SDLP excludes the participant with the lane-recording artifact (n = 18 concussed); the reverse-worded aggression item ("I don't think there is ever a good reason for hitting anyone") is reverse-scored. The notebook needs only `readstata13`.
+Definitions: TDRT miss = stimulus with no response; symptom severity summed from the 21 checklist items; TTC averaged over the two pull-out events; maximum acceleration averaged over the two four-way stops; city SDLP excludes the participant with the lane-recording artifact (n = 18 concussed); cell phone dependency (CPTM) is scored from all 24 items; the reverse-worded aggression item ("I don't think there is ever a good reason for hitting anyone") is reverse-scored. The notebook needs only `readstata13`.
 
 ## Samples
 
